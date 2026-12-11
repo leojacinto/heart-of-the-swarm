@@ -1,0 +1,6 @@
+{
+  "scope": "x_snc_lf_hots",
+  "scopeId": "ec1f7110ce464f6f98e8e87a91f673a5",
+  "name": "Heart of the Swarm",
+  "tsconfigPath": "./src/server/tsconfig.json"
+}
