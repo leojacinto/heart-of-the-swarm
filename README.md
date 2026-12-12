@@ -19,6 +19,8 @@ When an AI agent solves a tricky ServiceNow problem in Build Agent or ServiceNow
 
 ## Architecture
 
+![Heart of the Swarm Craft Sharing Loop](docs/screenshots/00_hots_architecture_loop.png)
+
 ```
 GitHub CSP v0.19 Store (open-weights-memer-crafts)
   .csp_store/crafts_catalog.json
@@ -36,6 +38,26 @@ ServiceNow Instance (x_snc_lf_hots)
   |-- Otto Workflow: Heart of the Swarm CSP Knowledge Loop
   |-- Cross-Skill Harvester: UI Action + Async BR on sn_aia_execution_plan
 ```
+
+## How Otto and Build Agent Read, Write Back, and Sync Crafts
+
+### 1. How Agents Read Lessons from Crafts
+- **ServiceNow Build Agent** reads Crafts through an instance-wide **Rule** (`hots-csp-guardrails-rule`) and **Skill** (`hots-csp-craft-sharing`) stored in `sn_build_agent_instruction`. The global Rule automatically directs every Build Agent session to query the scoped cache table `x_snc_lf_hots_craft_cache` (`revoked=false`) before writing ServiceNow code, and the Skill provides the exact query, REST, and Script Include usage.
+- **ServiceNow Otto** reads Crafts through native **Script Tools** (`HOTS Search Swarm Crafts`, `HOTS Fetch Craft by ID`, and `HOTS Sync GitHub CSP Store`) attached to the **Heart of the Swarm Craft Advisor** AI Agent (`sn_aia_agent`), coordinated inside the **Heart of the Swarm CSP Knowledge Loop** Agentic Workflow (`sn_aia_usecase`).
+
+### 2. How Agents Write Lessons Back to Craft
+- **ServiceNow Build Agent** writes back through the same global **Rule & Skill**, which instruct Build Agent to call `x_snc_lf_hots.HotsCspClient.captureLessonDraft(...)` (or `POST /api/x_snc_lf_hots/swarm/draft`) whenever a session resolves a non-obvious platform gotcha.
+- **ServiceNow Otto** writes back in two ways:
+  1. **Conversational capture (in chat)**: The **Heart of the Swarm Lesson Harvester** AI Agent exposes `copilot`-mode Script Tools (`HOTS Capture Lesson Draft` and `HOTS Harvest Otto Execution Plan`), which present Otto's approval card before staging a draft.
+  2. **Cross-skill harvesting (across all Otto skills)**: Because OOB EmployeeWorks/Otto skill agents are `sys_policy=read`, a **Harvest Lesson to Swarm** UI Action and an async failure-harvester Business Rule (`x_snc_lf_hots.auto_harvest_enabled`) on `sn_aia_execution_plan` let any Otto run be distilled into a Craft draft without touching OOB templates.
+- **Human-in-the-loop gate to GitHub**: No agent pushes unreviewed output straight to GitHub. Every captured lesson is automatically scrubbed of tokens, API keys, emails, IPs, and `*.service-now.com` hostnames and staged in `x_snc_lf_hots_craft_draft` (`Pending Human Approval`) until a human clicks **Approve Craft Draft** for publication back to the GitHub CSP store.
+
+### 3. How Often GitHub Sync Happens
+Sync from GitHub `.csp_store/` into the scoped cache table `x_snc_lf_hots_craft_cache` runs via four triggers:
+1. **Scheduled daily**: `Heart of the Swarm - Daily GitHub CSP Sync` (`sysauto_script`) runs once every 24 hours at `06:00` instance time.
+2. **Automatic on cold cache**: If `x_snc_lf_hots_craft_cache` is empty when any Otto tool or search runs, `HotsCspClient` automatically syncs from GitHub first.
+3. **On-demand in Otto chat**: Any user can ask **Heart of the Swarm Craft Advisor** to sync from GitHub (`HOTS Sync GitHub CSP Store` tool).
+4. **Manual or webhook/API trigger**: Click **Sync from GitHub CSP Store** on `x_snc_lf_hots_craft_cache` or call `POST /api/x_snc_lf_hots/swarm/sync` (for example from a GitHub Action whenever a new Craft lands on `main`).
 
 ## Project Layout
 
