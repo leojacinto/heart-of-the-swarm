@@ -37,6 +37,7 @@ ServiceNow Instance (x_snc_lf_hots)
   |-- Otto Agents: Craft Advisor + Lesson Harvester
   |-- Otto Workflow: Heart of the Swarm CSP Knowledge Loop
   |-- Cross-Skill Harvester: UI Action + Async BR on sn_aia_execution_plan
+  |-- Branded Overview UI Page: x_snc_lf_hots_heart_of_the_swarm.do
 ```
 
 ## How Otto and Build Agent Read, Write Back, and Sync Crafts
@@ -73,6 +74,7 @@ Sync from GitHub `.csp_store/` into the scoped cache table `x_snc_lf_hots_craft_
 - `src/fluent/build-agent-instructions.now.ts` - Build Agent global Rule (`hots-csp-guardrails-rule`) and Skill (`hots-csp-craft-sharing`)
 - `src/fluent/otto-agents.now.ts` - First-class Fluent `AiAgent` definitions for Otto
 - `src/fluent/otto-workflow.now.ts` - First-class Fluent `AiAgenticWorkflow` orchestrating the Swarm team
+- `src/fluent/ui-pages.now.ts` & `src/server/hots-overview.html` - Branded companion overview UI Page (`x_snc_lf_hots_heart_of_the_swarm.do`) closing off the ServiceCraft trilogy
 
 ## Build and Deploy
 

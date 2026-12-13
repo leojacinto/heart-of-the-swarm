@@ -13,6 +13,20 @@ export const hotsAppMenu = ApplicationMenu({
 })
 
 Record({
+    $id: Now.ID['hots_mod_overview'],
+    table: 'sys_app_module',
+    data: {
+        title: 'Heart of the Swarm Overview',
+        application: hotsAppMenu,
+        link_type: 'DIRECT',
+        query: 'x_snc_lf_hots_heart_of_the_swarm.do',
+        order: 50,
+        active: true,
+        hint: 'Branded architectural overview and trilogy guide for Heart of the Swarm.',
+    },
+})
+
+Record({
     $id: Now.ID['hots_mod_craft_cache'],
     table: 'sys_app_module',
     data: {
