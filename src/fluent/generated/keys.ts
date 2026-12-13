@@ -101,6 +101,10 @@ declare global {
                         table: 'sys_app_module'
                         id: '67dd3eaca67a4736b4f7bb5eb39d49d3'
                     }
+                    hots_mod_overview: {
+                        table: 'sys_app_module'
+                        id: '2bb960d2c02941e094d1eb3d1da68a75'
+                    }
                     hots_prop_auto_harvest: {
                         table: 'sys_properties'
                         id: '8a659bcca1754943b29e957861a49704'
@@ -700,6 +704,13 @@ declare global {
                         id: '4aa36477c7274e8e9ab149b3814ea6fe'
                         key: {
                             name: 'x_snc_lf_hots_craft_draft'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_page'
+                        id: '4b4cc449eea44ce7821e8b9502282ecd'
+                        key: {
+                            endpoint: 'x_snc_lf_hots_heart_of_the_swarm.do'
                         }
                     },
                     {
