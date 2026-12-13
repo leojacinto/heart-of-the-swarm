@@ -105,6 +105,10 @@ declare global {
                         table: 'sys_app_module'
                         id: '2bb960d2c02941e094d1eb3d1da68a75'
                     }
+                    hots_overview_public: {
+                        table: 'sys_public'
+                        id: '871a89efccd34a1d854bb3094297d072'
+                    }
                     hots_prop_auto_harvest: {
                         table: 'sys_properties'
                         id: '8a659bcca1754943b29e957861a49704'
